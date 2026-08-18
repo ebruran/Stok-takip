@@ -224,6 +224,40 @@
     padding:6px 0;
   }
 
+  .summary{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    margin-top:18px;
+    padding:12px 14px;
+  }
+  .summary h2{
+    margin:0 0 8px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:6px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14.5px;
+  }
+  .summary-row:last-child{ border-bottom:none; }
+  .summary-row span:last-child{
+    font-weight:600;
+  }
+  .summary-row.grand{
+    margin-top:4px;
+    padding-top:10px;
+    border-top:1px solid var(--ink);
+    border-bottom:none;
+    font-size:15.5px;
+  }
+
   footer{
     max-width:720px;
     margin:20px auto 0;
@@ -462,6 +496,44 @@ function render(){
   addCatWrap.appendChild(addCatInput);
   addCatWrap.appendChild(addCatBtn);
   app.appendChild(addCatWrap);
+
+  app.appendChild(buildSummary());
+}
+
+function buildSummary(){
+  const box = document.createElement('div');
+  box.className = 'summary';
+
+  const title = document.createElement('h2');
+  title.textContent = 'Toplam Stoklar';
+  box.appendChild(title);
+
+  let grand = 0;
+  data.forEach(cat => {
+    const t = catTotal(cat);
+    grand += t;
+    const row = document.createElement('div');
+    row.className = 'summary-row';
+    const label = document.createElement('span');
+    label.textContent = 'Toplam ' + cat.name;
+    const value = document.createElement('span');
+    value.textContent = t + ' adet';
+    row.appendChild(label);
+    row.appendChild(value);
+    box.appendChild(row);
+  });
+
+  const grandRow = document.createElement('div');
+  grandRow.className = 'summary-row grand';
+  const gLabel = document.createElement('span');
+  gLabel.textContent = 'Genel Toplam';
+  const gValue = document.createElement('span');
+  gValue.textContent = grand + ' adet';
+  grandRow.appendChild(gLabel);
+  grandRow.appendChild(gValue);
+  box.appendChild(grandRow);
+
+  return box;
 }
 
 function buildStepper(value, onChange){
